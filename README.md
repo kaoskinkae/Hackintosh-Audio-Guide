@@ -111,4 +111,6 @@ Use one driver for a given audio controller. Keep a working EFI backup. Check th
 - **[Ben Baker (headkaze)](https://github.com/benbaker76/Hackintool)** developed Hackintool, including its hardware inspection tools and kext catalog.
 - **Hackintosh community contributors** shared codec dumps, tested audio paths on real hardware and documented results across macOS versions.
 
-<sub>Independent reference maintained by [kaoskinkae](https://github.com/kaoskinkae). Downloads stay with their respective authors. No kexts are hosted here.</sub>
+<sub>Downloads stay with their respective authors. No kexts are hosted here.</sub>
+
+[![kaoskinkae · YouTube · Hackintosh España](https://raw.githubusercontent.com/kaoskinkae/kaoskinkae/main/assets/signature.svg)](https://www.youtube.com/channel/UC9ZWGmlQehkUruNIhNRYwBw)
