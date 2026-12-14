@@ -2,7 +2,7 @@
 
 **14 December 2026** · Intel HD Audio on macOS, with a focus on Tahoe 26
 
-[Downloads and creators](#downloads-and-creators) · [Timeline](HISTORY.md) · [Verified packages](PACKAGES.md) · [Hackintool request #263](https://github.com/benbaker76/Hackintool/issues/263)
+[Downloads and creators](#downloads-and-creators) · [Credits](#credits) · [Timeline](HISTORY.md) · [Verified packages](PACKAGES.md) · [Hackintool request #263](https://github.com/benbaker76/Hackintool/issues/263)
 
 ## Which one fits your setup?
 
@@ -81,10 +81,34 @@ The author lists macOS 11–27 and reports specific Tahoe tests including IDT 92
 
 [1.0.1 release](https://github.com/chris1111/IOAudioHDA/releases/tag/v1.0.1) · [All releases](https://github.com/chris1111/IOAudioHDA/releases) · [Hardware tests](https://github.com/chris1111/IOAudioHDA#tested-hardware) · [InsanelyMac announcement](https://www.insanelymac.com/forum/topic/363529-ioaudiohda-native-hd-audio-from-the-bootloader/)
 
+## Reading the Sound table in Hackintool
+
+The **codec** identifies the audio chip. The **Kext** column shows the bundle identifier reported by the audio device. For example, a Realtek ALC887 can report `com.apple.driver.AppleHDA` both on an older macOS installation and after SimpleHDA restores AppleHDA on Tahoe.
+
+A useful way to distinguish those cases would be to keep the reported identifier and show the audio solution alongside it. For SimpleHDA, check the effective `SimpleHDABackend` and `SimpleHDAALCProvider` properties for the same controller. If the evidence is inconclusive, leave the solution unknown. A kext listed in the EFI alone cannot identify which driver handles that codec.
+
+[Hackintool audio detection](https://github.com/benbaker76/Hackintool/blob/master/Hackintool/Sources/Features/Sound/AudioDevice.swift) · [SimpleHDA diagnostics](https://github.com/laobamac/SimpleHDA/blob/v1.0.3/README.en.md) · [Display proposal #261](https://github.com/benbaker76/Hackintool/issues/261)
+
 ## Before switching
 
 Use one driver for a given audio controller. Keep a working EFI backup. Check the exact release documentation before changing any dependencies. Test playback, headphones, microphone, volume control and sleep/wake individually. HDMI and DisplayPort audio may use a different controller.
 
 **Hackintool** · [IOAudioHDA was suggested to Ben Baker in issue #263](https://github.com/benbaker76/Hackintool/issues/263). Inclusion was pending at publication.
+
+## Credits
+
+### Drivers and their creators
+
+- **Apple** developed AppleHDA and the [IOAudioFamily framework](https://github.com/apple-oss-distributions/IOAudioFamily). They serve different roles in macOS audio.
+- **VoodooHDA** — [autumnrain, slice2009 and zenith432](https://sourceforge.net/projects/voodoohda/) are credited on SourceForge. Thanks to [CloverHackyColor and its contributors](https://github.com/CloverHackyColor/VoodooHDA) for continued development and to [chris1111](https://github.com/chris1111/VoodooHDA-Tahoe) for the Tahoe installer.
+- **[laobamac](https://github.com/laobamac/SimpleHDA)** developed SimpleHDA, combining AppleHDA restoration with an alternative generic audio path. See the [third-party acknowledgements](https://github.com/laobamac/SimpleHDA/blob/main/NOTICE.md).
+- **[Daniel Maldonado (MaLd0n) and Olarila](https://olarila.com/topic/46593-hdauniversal-applehda-like-audio-kext-for-macos-tahoe-and-hackintosh-systems/)** — Daniel developed HDAUniversal. Olarila provides testing, documentation, distribution and community support.
+- **[chris1111](https://github.com/chris1111/IOAudioHDA)** created IOAudioHDA. His [technical credits](https://github.com/chris1111/IOAudioHDA#credits-and-sources) acknowledge Apple, Intel, the Linux HD-audio developers, Acidanthera and the VoodooHDA bootloader work.
+
+### Audio patches, tools and testing
+
+- **[vit9696](https://github.com/vit9696) and [Acidanthera](https://github.com/acidanthera)** — AppleALC, [Lilu](https://github.com/acidanthera/Lilu) and [MacKernelSDK](https://github.com/acidanthera/MacKernelSDK). [AppleALC’s credits](https://github.com/acidanthera/AppleALC#credits) recognize **toleda**, **Mirone**, **Pike R. Alpha** and other contributors for layouts, patches and codec research.
+- **[Ben Baker (headkaze)](https://github.com/benbaker76/Hackintool)** developed Hackintool, including its hardware inspection tools and kext catalog.
+- **Hackintosh community contributors** shared codec dumps, tested audio paths on real hardware and documented results across macOS versions.
 
 <sub>Independent reference maintained by [kaoskinkae](https://github.com/kaoskinkae). Downloads stay with their respective authors. No kexts are hosted here.</sub>
